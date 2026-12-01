@@ -1,13 +1,15 @@
-
-reaper.Undo_BeginBlock()
-reaper.PreventUIRefresh(1)
+-- Split every selected item at its midpoint
 
 local itemCount = reaper.CountSelectedMediaItems(0)
 if itemCount == 0 then
   reaper.ShowMessageBox("No items selected", "Notice", 0)
-  reaper.PreventUIRefresh(-1)
   return
 end
+
+-- Start the undo block only once there is work to do,
+-- so an early exit never leaves an undo block open
+reaper.Undo_BeginBlock()
+reaper.PreventUIRefresh(1)
 
 -- Store items to prevent index shifting during splitting
 local items = {}
